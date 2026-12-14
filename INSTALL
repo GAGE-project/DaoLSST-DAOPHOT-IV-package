@@ -1,0 +1,25 @@
+To install the package just:
+
+1) upload the .tar files and the .md5 file to your RSP session
+2) open a terminal and type:
+
+ls -l                                         # only the needed files in the directory
+md5sum -c DaophotIV.md5 --ignore-missing      # each part should say OK
+cat DaophotIV.tar.gz.part_* > DaophotIV.tar.gz
+md5sum -c DaophotIV.md5                       # All OK
+tar -xzf DaophotIV.tar.gz
+
+3) Now the folder is ready, enter and check that the mesasdk.sh is there
+4) open a terminal and type ". mesasdk.sh" # to set the environment and the directories
+5) type "make" (from the main folder, where is mesasdk.sh)
+
+The executables daophot, allstar and separation will compiled in the /bin directory
+
+To use them, remember to always write their full path:
+
+<path_to_executables>/daophot
+<path_to_executables>/allstar
+<path_to_executables>/separation
+
+or to point to them with an alias or a soft link, or copy them in the working
+directory.
