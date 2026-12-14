@@ -17,9 +17,8 @@ The notebooks and tutorials live in separate repositories:
 |---|---|---|
 | `README.md` | This guide | Repository |
 | `INSTALL` | Short installation notes | Repository |
-| `DaophotIV.md5` | Checksums to verify the download | [**Releases**](../../releases/latest) |
 | `opt/daophot.opt`, `opt/allstar.opt`, `opt/photo.opt` | Example option files | Repository |
-| `DaophotIV.tar.gz.part_00`, `DaophotIV.tar.gz.part_01` | The package, split in two parts (~194 MB each) | [**Releases**](../../releases/latest) |
+| `DaophotIV.tar.gz.part_00`, `DaophotIV.tar.gz.part_01`,`DaophotIV.md5` | The package, split in two parts (~194 MB each) | [**Releases**](../../releases/latest) |
 
 The package is split because GitHub does not allow files larger than 100 MB inside a repository.
 Everything needed for the installation (the two parts and `DaophotIV.md5`) is in the same Release.
