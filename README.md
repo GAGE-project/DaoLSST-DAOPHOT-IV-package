@@ -17,11 +17,12 @@ The notebooks and tutorials live in separate repositories:
 |---|---|---|
 | `README.md` | This guide | Repository |
 | `INSTALL` | Short installation notes | Repository |
-| `DaophotIV.md5` | Checksums to verify the download | Repository |
+| `DaophotIV.md5` | Checksums to verify the download | Repository and [**Releases**](../../releases/latest) |
 | `opt/daophot.opt`, `opt/allstar.opt`, `opt/photo.opt` | Example option files | Repository |
 | `DaophotIV.tar.gz.part_00`, `DaophotIV.tar.gz.part_01` | The package, split in two parts (~194 MB each) | [**Releases**](../../releases/latest) |
 
 The package is split because GitHub does not allow files larger than 100 MB inside a repository.
+Everything needed for the installation (the two parts and `DaophotIV.md5`) is in the same Release.
 
 ### What the package includes
 
@@ -48,7 +49,7 @@ Open a terminal in JupyterLab (*File → New → Terminal*) and run:
 ```bash
 mkdir -p ~/daophot && cd ~/daophot
 
-wget https://github.com/USER/REPO/raw/main/DaophotIV.md5
+wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.md5
 wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.tar.gz.part_00
 wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.tar.gz.part_01
 ```
