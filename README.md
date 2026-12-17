@@ -4,10 +4,6 @@ PSF photometry for Rubin/LSST images with Peter Stetson's **DAOPHOT** and **ALLS
 packaged to compile out of the box on the **Rubin Science Platform (RSP)**.
 
 This repository contains everything you need to install DAOPHOT for DaoLSST.
-The notebooks and tutorials live in separate repositories:
-
-- **DaoLSST-DP1** — notebooks and examples for Data Preview 1 *(coming soon)*
-- **DaoLSST-DP2** — notebooks and examples for Data Preview 2 *(coming soon)*
 
 ---
 
@@ -17,11 +13,9 @@ The notebooks and tutorials live in separate repositories:
 |---|---|---|
 | `README.md` | This guide | Repository |
 | `INSTALL` | Short installation notes | Repository |
+| `DaophotIV.md5` | Checksums to verify the download | [**Releases**](../../releases/latest) |
 | `opt/daophot.opt`, `opt/allstar.opt`, `opt/photo.opt` | Example option files | Repository |
-| `DaophotIV.tar.gz.part_00`, `DaophotIV.tar.gz.part_01`,`DaophotIV.md5` | The package, split in two parts (~194 MB each) | [**Releases**](../../releases/latest) |
-
-The package is split because GitHub does not allow files larger than 100 MB inside a repository.
-Everything needed for the installation (the two parts and `DaophotIV.md5`) is in the same Release.
+| `DaophotIV.tar.gz.part_00`, `DaophotIV.tar.gz.part_01` | The package, split in two parts (~194 MB each) | [**Releases**](../../releases/latest) |
 
 ### What the package includes
 
@@ -46,7 +40,7 @@ Everything needed for the installation (the two parts and `DaophotIV.md5`) is in
 Open a terminal in JupyterLab (*File → New → Terminal*) and run:
 
 ```bash
-mkdir -p ~/daophot && cd ~/daophot
+cd ~     # install in your home folder: the DaoLSST notebooks look for ~/DaophotIV
 
 wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.md5
 wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.tar.gz.part_00
@@ -55,15 +49,15 @@ wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.tar.gz.part
 
 **Option B — through your browser**
 
-Download the three files from the [Releases](../../releases/latest) page and upload them to a folder
-in your RSP session with the JupyterLab upload button (↑).
+Download the three files from the [Releases](../../releases/latest) page and upload them to your
+home folder in the RSP with the JupyterLab upload button (↑).
 
 ### 2. Verify and join the parts
 
-From the folder where you downloaded the files:
+From your home folder (`cd ~`), where you downloaded the files:
 
 ```bash
-ls -l                                         # only the needed files in the directory
+ls -l DaophotIV*                              # the three downloaded files
 md5sum -c DaophotIV.md5 --ignore-missing      # each part should say OK
 cat DaophotIV.tar.gz.part_* > DaophotIV.tar.gz
 md5sum -c DaophotIV.md5                       # all OK
@@ -86,19 +80,25 @@ make
 ls bin/
 ```
 
-You should see `daophot`, `allstar` and `separation`.
+You should see `daophot`, `allstar` and `separation`. The package is now in `~/DaophotIV`, which is
+where the [DaoLSST notebooks](https://github.com/USER/DaoLSST-notebooks) look for it: do not move or rename it.
+
+The downloaded files are no longer needed and can be removed:
+
+```bash
+cd ~ && rm DaophotIV.tar.gz DaophotIV.tar.gz.part_* DaophotIV.md5
+```
 
 ### 5. (Optional) Call the programs from any folder
 
 Add the `bin` folder to your `PATH` so you do not have to type the full path every time:
 
 ```bash
-echo 'export PATH="$HOME/daophot/DaophotIV/bin:$PATH"' >> ~/.bashrc
+echo 'export PATH="$HOME/DaophotIV/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 which daophot     # should print the path to the executable
 ```
 
-If you installed in a different folder, replace `$HOME/daophot/DaophotIV` with your path.
 Alternatively, use the full path (`<path>/bin/daophot`), an alias, a symbolic link,
 or copy the executables to your working directory.
 
@@ -112,6 +112,30 @@ Copy the examples from the `opt/` folder to the folder where you run the photome
 ```bash
 cp opt/*.opt /path/to/your/working/directory/
 ```
+
+| File | Parameter | Meaning |
+|---|---|---|
+| `daophot.opt` | `FW` | FWHM of the stars (pixels) |
+| | `FI` | Fitting radius (pixels) |
+| | `PS` | PSF radius (pixels) |
+| | `TH` | Detection threshold (σ) |
+| | `GA` | Gain (e⁻/ADU) |
+| | `RE` | Readout noise (ADU) |
+| | `LO`, `HI` | Lowest and highest good data values |
+| | `AN` | Analytic PSF model |
+| | `VA` | Variation of the PSF across the image |
+| | `EX` | Extra PSF cleaning passes |
+| | `WA` | Amount of output shown on screen |
+| `allstar.opt` | `FI` | Fitting radius (pixels) |
+| | `IS`, `OS` | Inner and outer sky radius (pixels) |
+| `photo.opt` | `A1` | Aperture radius (pixels) |
+| | `IS`, `OS` | Inner and outer sky radius (pixels) |
+
+> **Note:** the values in these files are examples. `GA`, `RE`, `HI` and `FW` depend on
+> your images, so adjust them to your data.
+
+For a full description of every parameter, see `daophotii.pdf` inside the package.
+
 ---
 
 ## Troubleshooting
@@ -133,7 +157,7 @@ cp opt/*.opt /path/to/your/working/directory/
 
 ## Contact
 
-Please report any problems with the installation to:
+Please report any problem with the installation to:
 
 - Julio Olivares Carvajal — julio.olivarescarvajal@inaf.it
 - Massimo Dall'Ora — massimo.dallora@inaf.it
@@ -144,3 +168,4 @@ You can also open an [Issue](../../issues) in this repository.
 
 DAOPHOT and ALLSTAR were written by **Peter B. Stetson**.
 The MESA SDK is developed by **Richard Townsend**.
+The specific installation process was developed by **Massimo Dall'Ora**
