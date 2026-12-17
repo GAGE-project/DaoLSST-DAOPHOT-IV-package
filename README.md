@@ -113,28 +113,7 @@ Copy the examples from the `opt/` folder to the folder where you run the photome
 cp opt/*.opt /path/to/your/working/directory/
 ```
 
-| File | Parameter | Meaning |
-|---|---|---|
-| `daophot.opt` | `FW` | FWHM of the stars (pixels) |
-| | `FI` | Fitting radius (pixels) |
-| | `PS` | PSF radius (pixels) |
-| | `TH` | Detection threshold (σ) |
-| | `GA` | Gain (e⁻/ADU) |
-| | `RE` | Readout noise (ADU) |
-| | `LO`, `HI` | Lowest and highest good data values |
-| | `AN` | Analytic PSF model |
-| | `VA` | Variation of the PSF across the image |
-| | `EX` | Extra PSF cleaning passes |
-| | `WA` | Amount of output shown on screen |
-| `allstar.opt` | `FI` | Fitting radius (pixels) |
-| | `IS`, `OS` | Inner and outer sky radius (pixels) |
-| `photo.opt` | `A1` | Aperture radius (pixels) |
-| | `IS`, `OS` | Inner and outer sky radius (pixels) |
-
-> **Note:** the values in these files are examples. `GA`, `RE`, `HI` and `FW` depend on
-> your images, so adjust them to your data.
-
-For a full description of every parameter, see `daophotii.pdf` inside the package.
+For a full description of every parameter in the .opt files, see `daophotii.pdf` inside the package.
 
 ---
 
