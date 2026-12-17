@@ -13,8 +13,8 @@ This repository contains everything you need to install DAOPHOT for DaoLSST.
 |---|---|---|
 | `README.md` | This guide | Repository |
 | `INSTALL` | Short installation notes | Repository |
-| `DaophotIV.md5` | Checksums to verify the download | [**Releases**](../../releases/latest) |
 | `opt/daophot.opt`, `opt/allstar.opt`, `opt/photo.opt` | Example option files | Repository |
+| `DaophotIV.md5` | Checksums to verify the download | [**Releases**](../../releases/latest) |
 | `DaophotIV.tar.gz.part_00`, `DaophotIV.tar.gz.part_01` | The package, split in two parts (~194 MB each) | [**Releases**](../../releases/latest) |
 
 ### What the package includes
