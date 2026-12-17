@@ -42,9 +42,9 @@ Open a terminal in JupyterLab (*File → New → Terminal*) and run:
 ```bash
 cd ~     # install in your home folder: the DaoLSST notebooks look for ~/DaophotIV
 
-wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.md5
-wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.tar.gz.part_00
-wget https://github.com/USER/REPO/releases/latest/download/DaophotIV.tar.gz.part_01
+wget https://github.com/GAGE-project/DaoLSST-DAOPHOT-IV-package/releases/latest/download/DaophotIV.md5
+wget https://github.com/GAGE-project/DaoLSST-DAOPHOT-IV-package/releases/latest/download/DaophotIV.tar.gz.part_00
+wget https://github.com/GAGE-project/DaoLSST-DAOPHOT-IV-package/releases/latest/download/DaophotIV.tar.gz.part_01
 ```
 
 **Option B — through your browser**
@@ -81,7 +81,7 @@ ls bin/
 ```
 
 You should see `daophot`, `allstar` and `separation`. The package is now in `~/DaophotIV`, which is
-where the [DaoLSST notebooks](https://github.com/USER/DaoLSST-notebooks) look for it: do not move or rename it.
+where the [DaoLSST notebooks](https://github.com/GAGE-project/DaoLSST-Jupyter-notebooks) look for it: do not move or rename it.
 
 The downloaded files are no longer needed and can be removed:
 
@@ -147,4 +147,6 @@ You can also open an [Issue](../../issues) in this repository.
 
 DAOPHOT and ALLSTAR were written by **Peter B. Stetson**.
 The MESA SDK is developed by **Richard Townsend**.
-The specific installation process was developed by **Massimo Dall'Ora**
+The specific installation process was developed by **Massimo Dall'Ora**.
+
+DAOPHOT IV and ALLSTAR are redistributed here with the permission of Peter B. Stetson.
